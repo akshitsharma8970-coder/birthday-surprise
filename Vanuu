@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise For You ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#240817;color:white;font-family:Georgia,serif;text-align:center}
+.page{min-height:100vh;padding:35px 20px;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#7c1748,#240817)}
+.page.active{display:flex}
+h1{color:#ffd5e5;font-size:35px}
+p{font-size:19px;line-height:1.7}
+button{border:0;border-radius:30px;background:#ff4f91;color:white;padding:14px 27px;font-size:17px;margin:12px;cursor:pointer}
+input{padding:14px;border-radius:25px;border:0;text-align:center;font-size:18px;width:180px}
+.heart{font-size:65px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.gift{font-size:100px;cursor:pointer}
+.balloon{font-size:65px;display:inline-block;cursor:pointer;margin:12px;animation:float 2s infinite alternate}
+@keyframes float{to{transform:translateY(-18px)}}
+.card{background:#ffffff18;border:1px solid #ffffff44;border-radius:22px;padding:25px;max-width:420px;width:100%}
+.photo{font-size:85px;margin:15px}
+small{color:#ffd5e5}
+</style>
+</head>
+<body>
+
+<section class="page active" id="p1">
+<div class="heart">❤️</div>
+<h1>A Little Surprise!</h1>
+<p>Someone has created something special just for you...</p>
+<p>Are you ready?</p>
+<button onclick="go(2)">Open My Surprise ✨</button>
+</section>
+
+<section class="page" id="p2">
+<h1>Secret Entry 🔐</h1>
+<p>Enter your special PIN</p>
+<input id="pin" type="password" placeholder="Enter PIN">
+<button onclick="unlock()">Unlock ❤️</button>
+<small id="error"></small>
+</section>
+
+<section class="page" id="p3">
+<div class="heart">💗</div>
+<h1>Happy Birthday!</h1>
+<p>To the most special person...</p>
+<p>Today is all about YOU! 🎂</p>
+<button onclick="go(4)">Continue 💕</button>
+</section>
+
+<section class="page" id="p4">
+<h1>A Little Gift For You 🎁</h1>
+<p>Tap the gift to open it!</p>
+<div class="gift" onclick="go(5)">🎁</div>
+</section>
+
+<section class="page" id="p5">
+<h1>Surprise! 🎉</h1>
+<p>Sending you unlimited happiness, love and smiles!</p>
+<div class="heart">💝</div>
+<button onclick="go(6)">Next Surprise</button>
+</section>
+
+<section class="page" id="p6">
+<h1>Pop The Balloons 🎈</h1>
+<p>Tap every balloon for a little message!</p>
+<div id="balloons">
+<span class="balloon" onclick="pop(this,'You are precious ❤️')">🎈</span>
+<span class="balloon" onclick="pop(this,'Keep smiling always 😊')">🎈</span>
+<span class="balloon" onclick="pop(this,'You deserve all the happiness 💕')">🎈</span>
+</div>
+<p id="msg"></p>
+<button onclick="go(7)">Continue</button>
+</section>
+
+<section class="page" id="p7">
+<h1>A Special Memory 📸</h1>
+<div class="card">
+<div class="photo">📷</div>
+<p>One day, these moments will become beautiful memories.</p>
+<small>YOUR PHOTO CAN BE ADDED HERE LATER</small>
+</div>
+<button onclick="go(8)">Next ❤️</button>
+</section>
+
+<section class="page" id="p8">
+<h1>Birthday Cake 🎂</h1>
+<div class="gift">🎂</div>
+<p>Close your eyes and make a wish!</p>
+<button onclick="this.innerText='🎉 Happy Birthday! 🎉';this.onclick=()=>go(9)">Cut The Cake ✨</button>
+</section>
+
+<section class="page" id="p9">
+<h1>Why You Are Special ❤️</h1>
+<div class="card">
+<p>🌸 Your beautiful smile</p>
+<p>✨ Your lovely heart</p>
+<p>💕 The happiness you bring</p>
+<p>🌍 Simply being YOU!</p>
+</div>
+<button onclick="go(10)">One Last Thing...</button>
+</section>
+
+<section class="page" id="p10">
+<div class="heart">💌</div>
+<h1>A Letter For You</h1>
+<div class="card">
+<p>Happy Birthday! ❤️</p>
+<p>May your life always be filled with happiness, beautiful memories and endless smiles.</p>
+<p>Never stop shining. You deserve the very best in life.</p>
+<h2>Lots of love! 💗</h2>
+</div>
+<p>Made with ❤️ just for you.</p>
+<button onclick="go(1)">Replay Surprise ↻</button>
+</section>
+
+<script>
+function go(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+function unlock(){
+if(document.getElementById('pin').value==='1431'){
+go(3);
+}else{
+document.getElementById('error').innerText='Wrong PIN! Try again ❤️';
+}
+}
+function pop(el,message){
+el.style.visibility='hidden';
+document.getElementById('msg').innerText=message;
+}
+</script>
+</body>
+</html>
